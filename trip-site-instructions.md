@@ -228,6 +228,9 @@ gh api repos/matthewstraub/<repo>/pages/builds/latest --jq '.status + " " + .com
   itself), and give popups a z-index above the pins.
 - **Route layers:** insert them before the first label layer that follows the last non-label
   layer. That puts routes above roads and buildings but below place names.
+- **Days with nothing to map:** a day with no places and no `via` points (just the drive home,
+  say) has empty bounds, which MapLibre's `fitBounds` can't handle, so `fit()` falls back to the
+  whole trip.
 - **Built by JavaScript:** the page is rendered by script, so scroll to `location.hash` after
   rendering, and escape all text.
 - **The app's preview pane:**

@@ -555,9 +555,12 @@
     return { top: $('#sheet-bar').offsetHeight + 28, bottom: 130, left: 36, right: 36 };
   }
   // A straight glide (no zoom-out-and-back "fly" arc), so following along while scrolling stays calm.
+  // A day with nothing to map (just the drive home, say) shows the whole trip.
   function fit(n, animate) {
     if (!map) return;
-    map.fitBounds(boundsFor(n), { padding: fitPadding(), maxZoom: 16, linear: true, duration: animate && !reduceMotion ? 650 : 0 });
+    var b = boundsFor(n);
+    if (b.isEmpty()) b = boundsFor(null);
+    map.fitBounds(b, { padding: fitPadding(), maxZoom: 16, linear: true, duration: animate && !reduceMotion ? 650 : 0 });
   }
 
   function popupHtml(p) {
