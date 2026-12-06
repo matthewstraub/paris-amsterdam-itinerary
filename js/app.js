@@ -521,17 +521,57 @@
     return segs;
   }
   function collection(features) { return { type: 'FeatureCollection', features: features }; }
-  function segmentFeatures(d) {
-    return daySegments(d).map(function (s) {
-      // Draw each stretch in the same direction whichever way we travelled it, so the dashes of a
-      // there-and-back trip (Paris to Reims and back, say) line up instead of filling each other in.
-      var a = s.from, b = s.to;
-      if (a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])) { a = s.to; b = s.from; }
-      return { type: 'Feature', properties: { mode: s.mode, day: d.n }, geometry: { type: 'LineString', coordinates: [a, b] } };
+  // Which way to draw each stretch. Two dashed or dotted lines that leave a place close together
+  // look even only if both are drawn from there, so their dashes start in step. So on each map
+  // (the whole trip, and each day on its own):
+  // - a stretch we travelled both ways (Paris to Reims and back, say) is one line, drawn one way;
+  // - where two lines of the same kind leave a place less than 30° apart, both are drawn from
+  //   there, closest pairs first (a line starts at one end only, so the closer pair wins);
+  // - any other line is drawn the way we first travelled it.
+  function samePoint(p, q) { return p[0] === q[0] && p[1] === q[1]; }
+  function onMap(p) { return [p[0] * Math.PI / 180, Math.log(Math.tan(Math.PI / 4 + p[1] * Math.PI / 360))]; }
+  function angleAt(p, q, r) {   // in degrees, between p→q and p→r as drawn on the map
+    var o = onMap(p), u = onMap(q), v = onMap(r);
+    var ux = u[0] - o[0], uy = u[1] - o[1], vx = v[0] - o[0], vy = v[1] - o[1];
+    return Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) * 180 / Math.PI;
+  }
+  function routeFeatures(days) {
+    var segs = [], lines = {}, list = [], pairs = [];
+    days.forEach(function (d) {
+      daySegments(d).forEach(function (s) {
+        var key = s.mode + ' ' + [String(s.from), String(s.to)].sort().join(' ');
+        if (!lines[key]) { lines[key] = { mode: s.mode, ends: [s.from, s.to] }; list.push(lines[key]); }
+        s.line = lines[key];
+        s.day = d.n;
+        segs.push(s);
+      });
+    });
+    list.forEach(function (l, i) {
+      list.slice(i + 1).forEach(function (m) {
+        if (l.mode !== m.mode || samePoint(l.ends[0], l.ends[1]) || samePoint(m.ends[0], m.ends[1])) return;
+        l.ends.forEach(function (p, e) {
+          m.ends.forEach(function (q, f) {
+            if (!samePoint(p, q)) return;
+            var angle = angleAt(p, l.ends[1 - e], m.ends[1 - f]);
+            if (angle < 30) pairs.push({ lines: [l, m], at: p, angle: angle });
+          });
+        });
+      });
+    });
+    pairs.sort(function (x, y) { return x.angle - y.angle; });
+    pairs.forEach(function (pr) {
+      if (pr.lines.every(function (l) { return !l.start || samePoint(l.start, pr.at); })) {
+        pr.lines.forEach(function (l) { l.start = pr.at; });
+      }
+    });
+    return segs.map(function (s) {
+      var a = s.line.start || s.line.ends[0];
+      var b = samePoint(a, s.from) ? s.to : s.from;
+      return { type: 'Feature', properties: { mode: s.mode, day: s.day }, geometry: { type: 'LineString', coordinates: [a, b] } };
     });
   }
-  var tripData = collection(T.days.reduce(function (all, d) { return all.concat(segmentFeatures(d)); }, []));
-  function dayData(n) { return collection(n === null ? [] : segmentFeatures(dayByN[n])); }
+  var tripData = collection(routeFeatures(T.days));
+  function dayData(n) { return collection(n === null ? [] : routeFeatures([dayByN[n]])); }
   function viaData(n) {
     var f = [];
     if (n !== null) {
