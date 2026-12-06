@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paris &amp; Amsterdam, with day trips · Our itinerary</title>
+  <meta name="description" content="Our 11-day Paris and Amsterdam itinerary, with day trips to Giverny, Reims, Versailles and Utrecht, and every place mapped and linked.">
+  <meta name="theme-color" content="#FBF7F0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paris &amp; Amsterdam, with day trips to Giverny, Reims, Versailles &amp; Utrecht">
+  <meta property="og:description" content="Our 11-day Paris and Amsterdam itinerary, with every place mapped and linked.">
+  <meta property="og:url" content="https://matthewstraub.github.io/paris-amsterdam-itinerary/">
+  <meta property="og:image" content="https://matthewstraub.github.io/paris-amsterdam-itinerary/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paris &amp; Amsterdam, with day trips to Giverny, Reims, Versailles &amp; Utrecht. Our itinerary, with every stop mapped and linked.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://matthewstraub.github.io/paris-amsterdam-itinerary/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+        integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Remember a hidden map before the first paint, so it doesn't flash in and out -->
+  <script>try { if (localStorage.getItem('paris-amsterdam-map-hidden') === '1') document.documentElement.classList.add('map-hidden'); } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#days">Skip to the itinerary</a>
+
+  <div class="layout">
+    <div class="col">
+      <header class="hero" id="top">
+        <p class="eyebrow">June 2026 <span aria-hidden="true">·</span> 11 days <span aria-hidden="true">·</span> 10 nights</p>
+        <h1>Paris &amp; Amsterdam<span class="vh">:</span> <em>With day trips to Giverny, Reims, Versailles &amp; Utrecht</em></h1>
+        <p class="lede">
+          We spent eleven days in Paris and Amsterdam, and took the train out to Giverny, Reims,
+          Versailles and Utrecht along the way. This is the plan we followed: where we stayed, ate,
+          drank and wandered. Every stop links to its website and to directions in Apple Maps or
+          Google Maps.
+        </p>
+        <form class="search" id="search" role="search" action="#">
+          <label class="vh" for="search-input">Search the itinerary</label>
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="search-input" type="search" name="q" placeholder="Search places, towns, food…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <span class="search-end">
+            <span class="search-count" id="search-count" aria-hidden="true"></span>
+            <button class="search-clear" id="search-clear" type="button" aria-label="Clear the search" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </form>
+        <p class="vh" id="search-status" role="status"></p>
+        <ol class="route" id="route" aria-label="Where we based ourselves"></ol>
+        <button class="btn btn--solid hero-map-btn" type="button" data-open-map>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+          <span>See the whole route on a map</span>
+        </button>
+      </header>
+
+      <div class="filterbar-sentinel" aria-hidden="true"></div>
+      <nav class="filterbar" id="filterbar" aria-label="Itinerary filters">
+        <div class="fb-scroller"><div class="fb-row" id="fb-days" role="group" aria-label="Jump to a day"></div></div>
+        <div class="fb-scroller"><div class="fb-row" id="fb-cats" role="group" aria-label="Show only some kinds of places"></div></div>
+      </nav>
+
+      <main id="days">
+        <div id="day-list"></div>
+        <div class="filter-empty" id="filter-empty" hidden>
+          <p id="filter-empty-msg">Nothing matches these filters.</p>
+          <button class="btn" type="button" id="filter-reset">Show everything</button>
+        </div>
+
+        <section class="tips" id="tips" aria-labelledby="tips-title">
+          <h2 id="tips-title">Good to know</h2>
+          <ul id="tip-list"></ul>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <p id="checked-note"></p>
+        <p>Map © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+        <p><a href="#top">Back to top ↑</a></p>
+      </footer>
+    </div>
+
+    <aside class="map-pane" id="map-pane" aria-label="Map of the itinerary">
+      <div id="map" role="region" aria-label="Interactive map"></div>
+
+      <!-- Phones: the map opens as a full-screen sheet with its own day and category chips -->
+      <div class="sheet-bar" id="sheet-bar">
+        <div class="fb-scroller"><div class="fb-row" id="sheet-days" role="group" aria-label="Show a day on the map"></div></div>
+        <div class="fb-scroller"><div class="fb-row" id="sheet-cats" role="group" aria-label="Show only some kinds of places"></div></div>
+      </div>
+
+      <!-- Computers: a small label for the day on show, a way back to the whole trip, and a way to put the map away -->
+      <div class="map-head" id="map-head">
+        <button class="map-pill map-pill--btn" id="overview-btn" type="button">Whole trip</button>
+        <span class="map-pill" id="map-day" hidden></span>
+        <button class="map-pill map-pill--btn map-hide" id="map-hide" type="button" aria-controls="map-pane" title="Hide the map and widen the list">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
+          <span>Hide map</span>
+        </button>
+      </div>
+
+      <div class="route-key" aria-hidden="true">
+        <span><svg width="26" height="10" viewBox="0 0 26 10"><path d="M3 5h20" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M2 5h22" stroke="#0A7CFF" stroke-width="4" stroke-dasharray="6 4"/></svg>Train, bus or boat</span>
+        <span><svg width="26" height="10" viewBox="0 0 26 10"><path d="M4 5h18" stroke="#0A7CFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 6"/></svg>Walk</span>
+      </div>
+    </aside>
+  </div>
+
+  <button class="fab" id="fab" type="button" aria-controls="map-pane" aria-expanded="false">
+    <svg class="icon icon-map" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+    <svg class="icon icon-list" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg>
+    <span class="fab-label">Map</span>
+  </button>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+          integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
