@@ -47,7 +47,7 @@ window.TRIP = {
     {
       n: 1, where: "Paris", title: "Land in Paris, dinner around the corner",
       items: [
-        { leg: "plane", text: "Fly overnight into Paris Orly (ORY).",
+        { leg: "plane", text: "Overnight flight from Newark to Paris Orly on French bee. We bid for an upgrade to the Premium cabin and got it, and for us it was worth it: better service and meals, and it was easier to rest on the flight.",
           via: [[48.730060, 2.367831, "Paris Orly airport (ORY)"]] },
         { id: "p-citizenm", name: "citizenM Paris Opera", cat: "stay", nights: 6,
           town: "Paris", addr: "18 Rue du Croissant", lat: 48.869086, lng: 2.343776,
@@ -345,10 +345,11 @@ window.TRIP = {
 
     {
       from: [52.361018, 4.906376],
-      n: 11, where: "Amsterdam → home", title: "Fly home from Schiphol",
+      n: 11, where: "Amsterdam → Dublin → home", title: "Home through Dublin",
       items: [
-        { leg: "plane", text: "Back to Schiphol for the flight home. Trains from Amsterdam Centraal take under 20 minutes.",
-          via: [[52.309597, 4.762072, "Amsterdam Airport Schiphol"]] }
+        { leg: "plane", text: "Aer Lingus from Schiphol to Dublin. Trains from Amsterdam Centraal to Schiphol take under 20 minutes.",
+          via: [[52.309597, 4.762072, "Amsterdam Airport Schiphol"]] },
+        { leg: "plane", text: "Then Dublin to New York JFK. We flew home through Dublin on purpose: you go through US customs there before you board, which skips the long lines in the US, and we got to grab a Guinness." }
       ]
     }
   ],
@@ -356,6 +357,12 @@ window.TRIP = {
   tips: [
     { title: "Book the big sights ahead",
       text: "Most big sights sell timed tickets, and the popular ones sell out. In France that means Monet's garden, Sainte-Chapelle, the Eiffel Tower, Versailles and the Louvre. In Amsterdam, the Van Gogh Museum and the Anne Frank House sell tickets online only, and Anne Frank tickets go on sale every Tuesday for visits six weeks later. We booked Giverny, Versailles, the Louvre, both champagne houses, the Van Gogh Museum and the Anne Frank House before the trip." },
+    { title: "Flying there and back",
+      text: "French bee sells Premium upgrades by auction through EasyUpgrade: you make an offer, can change or cancel it until 7 hours before departure, and pay only if it's accepted. An upgrade doesn't add any bag allowance. Coming home through Dublin, you clear US immigration and customs there before you board, so you land in the US as a domestic passenger. Not every flight has it (Aer Lingus's late flights to New York and Boston don't), so check when you book, and leave extra time at Dublin's Terminal 2, which is busiest in the mornings.",
+      links: [
+        { href: "https://us.frenchbee.com/en/upgrade-to-premium-class", label: "French bee EasyUpgrade" },
+        { href: "https://www.dublinairport.com/flight-information/travelling-to-usa/usa-preclearance", label: "Dublin US preclearance" }
+      ] },
     { title: "Getting around Paris",
       text: "Paper metro tickets are gone. Buy tickets on your phone with the Île-de-France Mobilités app, or load them onto a Navigo Easy card, sold at stations. One Métro-Train-RER ticket covers any metro, RER or train ride in the region, Versailles included; buses and trams take a separate Bus-Tram ticket. From Orly, metro line 14 gets you to central Paris in about 25 minutes, but it needs the special airport ticket.",
       link: { href: "https://www.iledefrance-mobilites.fr/en/dossiers/preparer-son-sejour-en-ile-de-france", label: "Transport tips for visitors" } },
