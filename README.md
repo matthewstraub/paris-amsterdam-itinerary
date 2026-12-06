@@ -29,14 +29,8 @@ Pages redeploys within a minute or two.
 ## Share card
 
 `og-image.png` is a 1200×630 screenshot of [`tools/og-card.html`](tools/og-card.html). To change
-it, edit that file and re-render it with headless Chrome (the command is in the appendix of
-`trip-site-instructions.md`).
-
-## A site like this for another trip
-
-[`trip-site-instructions.md`](trip-site-instructions.md) is a brief for Claude: attach it to a
-new chat along with a trip's itinerary to build the same kind of site for that trip, starting
-from the [Italy site's code](https://github.com/matthewstraub/italy-itinerary).
+it, edit that file and re-render it with headless Chrome (the command is in a comment at the top
+of that file).
 
 ## Credits
 
